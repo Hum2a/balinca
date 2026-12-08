@@ -1,85 +1,41 @@
-# Security Policy
+# Security policy
 
-## Reporting a Vulnerability
+## Supported versions
 
-If you discover a security vulnerability within our project, please send an email to security@example.com. All security vulnerabilities will be promptly addressed.
+Balinca is published from the `master` branch and the hosted demo at [https://balinca.onrender.com/](https://balinca.onrender.com/). Security fixes are applied to `master`. There are no separately maintained older releases.
 
-Please include the following information in your report:
+| Version | Supported |
+| --- | --- |
+| `master` | Yes |
 
-- Type of issue
-- Full paths of source file(s) related to the issue
-- Location of the affected source code
-- Any special configuration required to reproduce the issue
-- Step-by-step instructions to reproduce the issue
-- Proof-of-concept or exploit code (if possible)
-- Impact of the issue, including how an attacker might exploit the issue
+## Reporting a vulnerability
 
-## Security Features Implemented
+Please report suspected vulnerabilities privately. Do not open a public GitHub issue for a security report.
 
-Our application includes several security features to protect user data and ensure secure operation:
+Use [GitHub private vulnerability reporting](https://github.com/Hum2a/balinca/security/advisories/new) and include:
 
-### Authentication & Authorization
+- The type of issue and the impact you believe it has
+- The files or routes involved
+- The configuration needed to reproduce it (Firebase project type, browser)
+- Step-by-step reproduction, without live credentials or other people’s data
 
-- Strong password policy with complexity requirements
-- Rate limiting on login attempts to prevent brute force attacks
-- Session timeout for inactive users
-- Firebase Security Rules for granular permission control
-- Authentication state validation
+The maintainer, Humza Butt ([@Hum2a](https://github.com/Hum2a)), aims to acknowledge a report within a few days and will follow up with a fix or a reason the behaviour is accepted. Please give the project a chance to ship a fix before any public write-up.
 
-### Data Protection
+## What the app already does
 
-- Client-side encryption for sensitive data before storage
-- Input sanitization to prevent XSS attacks
-- CSRF protection for all forms and API requests
-- Secure headers with Content Security Policy
+These controls live in the repository today. They are client-side and Firebase rules, not a substitute for reviewing a deployment.
 
-### Network Security
+- Email, Google, and Apple sign-in through Firebase Authentication (`src/firebase/auth.js`), with a client-side lockout after repeated failures and a 30-minute idle session check.
+- Password checks in `src/utils/validation.js` (length and character classes) used by the registration form.
+- Firestore and Storage rules that deny by default and scope user documents to the signed-in uid (`firestore.rules`, `storage.rules`).
+- A Content Security Policy meta tag and related headers in `public/index.html` and `public/.htaccess`.
+- An error boundary (`src/components/ErrorBoundary.js`) and a small security event logger (`src/utils/securityLogger.js`).
 
-- HTTPS enforcement
-- Strict Transport Security headers
-- Secure cookie configuration
-- Referrer Policy enforcement
+Firebase web config is compiled into the client from `REACT_APP_FIREBASE_*`. Treat the API key as an identifier for your Firebase project, lock the project down with Authentication providers, App Check if you enable it, and the rules files. Never commit a filled-in `.env`.
 
-### Error Handling & Logging
+## For contributors
 
-- Error boundary for graceful error handling
-- Security event logging for audit trails
-- Sanitized error messages (no leakage of sensitive information)
-- Rate limiting on API requests
-
-### Third-Party Integration Security
-
-- API request timeout and retry mechanisms
-- Secure handling of API keys
-- Validation of external data
-
-## Security Best Practices for Development
-
-When contributing to this project, please adhere to the following security practices:
-
-1. **Never commit sensitive information** (API keys, passwords, private keys) to the repository
-2. **Always validate user input** on both client and server sides
-3. **Keep dependencies updated** and regularly audit for vulnerabilities
-4. **Follow the principle of least privilege** when setting up permissions
-5. **Use parameterized queries** for database operations to prevent injection attacks
-6. **Implement proper error handling** to avoid information disclosure
-7. **Test security measures** with automated and manual tests
-
-## Security Configuration
-
-The project uses several security configuration files:
-
-- `firestore.rules` - Firebase Firestore security rules
-- `storage.rules` - Firebase Storage security rules
-- `public/.htaccess` - Web server security configurations
-- `public/index.html` - Contains Content Security Policy
-
-## Ongoing Security Maintenance
-
-Our security approach includes:
-
-1. **Regular dependency audits** using `npm audit`
-2. **Static code analysis** for potential vulnerabilities
-3. **Environment separation** for development, testing, and production
-4. **Regular backups** of critical data
-5. **Incident response planning** for potential security breaches 
+- Keep secrets out of git, issues, and pull requests.
+- Validate input that is written to Firestore.
+- Run `npm audit` when you add or upgrade dependencies.
+- Deploy rules with the Firebase CLI whenever you change `firestore.rules` or `storage.rules`. The static host does not apply those files by itself.

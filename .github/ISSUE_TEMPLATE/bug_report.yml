@@ -1,0 +1,53 @@
+name: Bug report
+description: Something in Balinca is broken or misleading.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Leave out passwords, `.env` files, and Firebase private keys. Security issues belong in a [private advisory](https://github.com/Hum2a/balinca/security/advisories/new).
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened
+      description: What you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where
+      options:
+        - Hosted demo (balinca.onrender.com)
+        - Local npm start
+        - Production build
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: Route
+      description: For example `/quiz-landing` or `/simulation`.
+      placeholder: /quiz
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Sign in
+        2. Open ...
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and OS
+      placeholder: Chrome 131 on macOS
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Console errors with secrets removed, screenshots, team count.
